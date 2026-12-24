@@ -1,0 +1,6 @@
+@extends('admin.layout')
+@section('title','Rezervimi #'.$booking->id)
+@section('content')
+<div class="admin-heading"><div><p class="eyebrow dark">DETajet</p><h1>Rezervimi #{{ $booking->id }}</h1></div></div>
+<div class="booking-detail-grid"><section class="admin-table-card"><h2>Klienti</h2><p><strong>{{ $booking->customer->first_name }} {{ $booking->customer->last_name }}</strong></p><p>{{ $booking->customer->email }}</p><p>{{ $booking->customer->phone }}</p><h2>Automjeti</h2><p>{{ $booking->vehicle->brand }} {{ $booking->vehicle->model }} · {{ $booking->vehicle->plate_number }}</p></section><section class="admin-table-card"><h2>Menaxho statusin</h2><p>{{ $booking->start_date->format('d.m.Y') }} – {{ $booking->end_date->format('d.m.Y') }}</p><p><strong>{{ number_format($booking->total_price,2) }}€</strong></p><form method="POST" action="{{ route('admin.bookings.update',$booking) }}">@csrf @method('PUT')<label>Statusi<select name="status">@foreach(['pending','confirmed','active','completed','cancelled'] as $status)<option @selected($booking->status==$status)>{{ $status }}</option>@endforeach</select></label><button class="btn btn-primary full">Ruaj statusin</button></form></section></div>
+@endsection

@@ -1,0 +1,7 @@
+@extends('admin.layout')
+@section('title','Dashboard — Gashi')
+@section('content')
+<div class="admin-heading"><div><p class="eyebrow dark">PËRMBLEDHJE</p><h1>Dashboard</h1></div></div>
+<div class="stat-grid"><article><span>Automjetet</span><strong>{{ $stats['vehicles'] }}</strong><small>{{ $stats['available'] }} të disponueshme</small></article><article><span>Rezervimet</span><strong>{{ $stats['bookings'] }}</strong><small>{{ $stats['pending'] }} në pritje</small></article><article><span>Klientët</span><strong>{{ $stats['customers'] }}</strong></article><article><span>Vlera totale</span><strong>{{ number_format($stats['revenue'],0) }}€</strong></article></div>
+<section class="admin-table-card"><div class="card-heading"><h2>Rezervimet më të fundit</h2><a href="{{ route('admin.bookings.index') }}">Shiko të gjitha →</a></div><div class="table-wrap"><table><thead><tr><th>Klienti</th><th>Automjeti</th><th>Datat</th><th>Shuma</th><th>Statusi</th></tr></thead><tbody>@foreach($recentBookings as $booking)<tr><td>{{ $booking->customer->first_name }} {{ $booking->customer->last_name }}</td><td>{{ $booking->vehicle->brand }} {{ $booking->vehicle->model }}</td><td>{{ $booking->start_date->format('d.m.Y') }} – {{ $booking->end_date->format('d.m.Y') }}</td><td>{{ number_format($booking->total_price,0) }}€</td><td><span class="status {{ $booking->status }}">{{ $booking->status }}</span></td></tr>@endforeach</tbody></table></div></section>
+@endsection

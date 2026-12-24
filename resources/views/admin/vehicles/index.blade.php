@@ -1,0 +1,6 @@
+@extends('admin.layout')
+@section('title','Automjetet — Gashi')
+@section('content')
+<div class="admin-heading"><div><p class="eyebrow dark">FLOTË</p><h1>Automjetet</h1></div><a class="btn btn-primary" href="{{ route('admin.vehicles.create') }}">+ Shto automjet</a></div>
+<section class="admin-table-card"><div class="table-wrap"><table><thead><tr><th>Automjeti</th><th>Kategoria</th><th>Targa</th><th>Çmimi</th><th>Statusi</th><th>Veprime</th></tr></thead><tbody>@foreach($vehicles as $vehicle)<tr><td><strong>{{ $vehicle->brand }} {{ $vehicle->model }}</strong><br><small>{{ $vehicle->year }} · {{ $vehicle->transmission }}</small></td><td>{{ $vehicle->category }}</td><td>{{ $vehicle->plate_number }}</td><td>{{ number_format($vehicle->price_per_day,0) }}€ / ditë</td><td><span class="status {{ $vehicle->is_available ? 'confirmed' : 'cancelled' }}">{{ $vehicle->is_available ? 'I lirë' : 'I zënë' }}</span></td><td><div class="table-actions"><a href="{{ route('admin.vehicles.edit',$vehicle) }}">Edito</a><form method="POST" action="{{ route('admin.vehicles.destroy',$vehicle) }}" onsubmit="return confirm('Fshi automjetin?')">@csrf @method('DELETE')<button>Fshi</button></form></div></td></tr>@endforeach</tbody></table></div><div class="pagination">{{ $vehicles->links() }}</div></section>
+@endsection
